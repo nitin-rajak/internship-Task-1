@@ -1,28 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Form</title>
+    <title>Registration Form</title>
 </head>
 
 <body>
 
-    <h1>User Form</h1>
+    <h1>User Registration</h1>
 
-    <form action="/submit" method="POST">
+    <form action="/submit" method="POST" onsubmit="return validateForm()">
 
-        <label for="name">Name</label><br>
-        <input type="text" id="name" name="name"><br><br>
+        <label>Name</label><br>
+        <input type="text" name="name"><br><br>
 
-        <label for="age">Age</label><br>
-        <input type="number" id="age" name="age"><br><br>
+        <label>Email</label><br>
+        <input type="email" name="email"><br><br>
 
-        <button type="submit">Submit</button>
+        <label>Phone</label><br>
+        <input type="text" name="phone"><br><br>
+
+        <label>Age</label><br>
+        <input type="number" name="age"><br><br>
+
+        <label>Password</label><br>
+        <input type="password" name="password"><br><br>
+
+        <label>Gender</label><br>
+
+        <input type="radio" name="gender" value="Male"> Male
+
+        <input type="radio" name="gender" value="Female"> Female
+
+        <br><br>
+
+        <button type="submit">Register</button>
 
     </form>
 
+
+    <script>
+
+        function validateForm() {
+
+            let name = document.getElementsByName("name")[0].value;
+            let email = document.getElementsByName("email")[0].value;
+            let phone = document.getElementsByName("phone")[0].value;
+            let age = document.getElementsByName("age")[0].value;
+            let password = document.getElementsByName("password")[0].value;
+
+            if (name == "") {
+                alert("Please enter your name");
+                return false;
+            }
+
+            if (email == "") {
+                alert("Please enter your email");
+                return false;
+            }
+
+            if (phone.length != 10) {
+                alert("Phone number must be 10 digits");
+                return false;
+            }
+
+            if (age < 18) {
+                alert("Age must be 18 or above");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters");
+                return false;
+            }
+
+            return true;
+
+        }
+
+    </script>
 </body>
 
 </html>
